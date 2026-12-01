@@ -29,3 +29,5 @@ feed.addItem({
 ```
 
 Set `validate: true` on the `Feed` when you want URL and item checks before an item is stored. `allowedDomains` limits which hosts pass that check.
+
+`toJSONFeed()` uses the same item. `guid` or `link` becomes `id`. HTML in `description` becomes `content_html`, and plain text becomes `content_text`. `category` becomes `tags`. The first image URL becomes `image`. An enclosure with a URL and MIME type becomes an attachment.

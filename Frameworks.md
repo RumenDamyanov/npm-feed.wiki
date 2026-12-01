@@ -21,6 +21,19 @@ app.get('/feed.xml', (_req, res) => {
   });
   res.type('application/rss+xml').send(feed.toXML('rss'));
 });
+
+app.get('/feed.json', (_req, res) => {
+  const feed = new Feed({ baseUrl: 'https://example.com' });
+  feed.setTitle('My Blog').setDescription('Latest posts').setLink('https://example.com');
+  feed.setFeedUrl('https://example.com/feed.json');
+  feed.addItem({
+    title: 'Hello World',
+    description: 'My first post',
+    link: 'https://example.com/hello',
+    pubdate: new Date(),
+  });
+  res.type('application/feed+json').send(feed.toJSONFeed());
+});
 ```
 
 ## ▲ Next.js

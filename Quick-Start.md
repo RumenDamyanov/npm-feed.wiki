@@ -18,10 +18,13 @@ feed
     pubdate: new Date(),
   });
 
+feed.setFeedUrl('https://example.com/feed.json');
+
 console.log(feed.toXML('rss'));
 console.log(feed.toXML('atom'));
+console.log(feed.toJSONFeed());
 ```
 
-`toXML()` accepts `'rss'` or `'atom'`. The default is `'rss'`.
+`toXML()` accepts `'rss'` or `'atom'`. The default is `'rss'`. `toJSONFeed()` writes [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/). Serve it as `application/feed+json`. `setFeedUrl()` sets `feed_url`. The feed link becomes `home_page_url`.
 
 See [Items](Items) for images and news fields.
